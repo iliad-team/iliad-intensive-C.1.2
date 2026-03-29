@@ -20,6 +20,8 @@ Most of the modules build off a training loop example, it helps to be comfortabl
 
 If you don't start with the runpod module, you should be comfortable running things on your laptop or Google Colab.
 
+If you have a windows machine, you may find some instructions are less accurate.
+
 # Modules
 
 ## [Runpod + VSCode Remote Extension](docs/runpod_remote.md) ⭐⭐⭐⭐⭐
