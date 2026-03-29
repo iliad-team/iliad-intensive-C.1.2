@@ -81,12 +81,10 @@ Now you can browse and create files in VSCode, and open a terminal from the menu
 
 From here, you should find out how to clone this repository (https://github.com/BorisTheBrave/illiad-ml-eng-track-b.git) into the remote, and open it as a folder.
 
-Use the built-in terminal open a remote termianl. a python command. You should be able to run `uv run scr/train.py` to run the training script used by some other modules.
-
-(uv is described more in [another module](python_ml_ecosystem.md))
+Use the built-in terminal open a remote termianl. a python command. You should be able to run `uv run src/train.py` to run the training script used by some other modules. After doing so, you may need to run VS Code's command "Python: Select Interpreter" to select the newly created environment (`./.venv/bin/python`). uv is described more in [another module](python_ml_ecosystem.md).
 
 
-## Stretch Goals
+# Stretch Goals
 
 VSCode is very powerful, and has a lot of features and extensions to install. Tryout either the Claude Code extension for VS Code, or Cursor. These are great ways to get integrate your editor with coding agents.
 
