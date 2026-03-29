@@ -49,11 +49,11 @@ Edit the template, and increase the Container Disk to 50GB. The default is often
 
 Then hit the Deploy On-Demand button.
 
-[IMG]
+<img src="images/runpod_deploy.png" />
 
 After a bit of time, you should be able to see your instance in the [list of pods](https://console.runpod.io/pods).
 
-[IMG]
+<img src="images/runpod_pod_list.png" />
 
 ⚠️ Remember to Stop **and Terminate** your pod when you are done, as Runpod will be billing you until you do so. 
 
@@ -75,7 +75,7 @@ The runpod docs end with opening the empty `/workspace` directory.
 
 You know you are successful if you the bottom left looks similar to this:
 
-[IMG]
+<img src="images/vscode_remote_indicator.png" />
 
 Now you can browse and create files in VSCode, and open a terminal from the menu.
 
