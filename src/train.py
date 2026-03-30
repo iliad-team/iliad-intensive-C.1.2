@@ -3,6 +3,10 @@
 A simple training script for a small GPT-style model.
 
 You don't need understand everything in the file in order to make changes to it, just focus on run_training_loop()
+
+Run with `uv run src/train.py`
+
+Then run `uv run src/sample.py` to generate text from the model.
 """
 
 from __future__ import annotations

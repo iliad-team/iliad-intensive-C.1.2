@@ -4,6 +4,8 @@ Motivation:
 
 It's straightforward to run things on your laptop of Google Colab, but sooner of later, you'll need hardware with particular GPUs, that you can leave running for extended periods. This module shows you how to rent an instance from a cloud service, and easily work with it via VSCode (or Cursor).
 
+Using ssh and VS Code Remote as described is suitable for quite a few use cases. But another common way of accessing compute is using a "HPC clusters", which expect you to organize your work into jobs, and you rarely get long term access to a fixed amount of hardware, which is not covered here.
+
 # Exercise
 
 For small scale and independent research, it is common to rent machines from cloud service providers. These supply a range of machines (called instances, or nodes). To run operations on these machines you must send connect to them and send instructions in a command-line terminal. This gets annoying quickly, so typically you'll interact with these machines through the Remote-SSH extension of VSCode, which makes working on these instances feel very similar to working on your local machine.
@@ -82,7 +84,6 @@ Now you can browse and create files in VSCode, and open a terminal from the menu
 From here, you should find out how to clone this repository (https://github.com/BorisTheBrave/illiad-ml-eng-track-b.git) into the remote, and open it as a folder.
 
 Use the built-in terminal open a remote termianl. a python command. You should be able to run `uv run src/train.py` to run the training script used by some other modules. After doing so, you may need to run VS Code's command "Python: Select Interpreter" to select the newly created environment (`./.venv/bin/python`). uv is described more in [another module](python_ml_ecosystem.md).
-
 
 # Stretch Goals
 

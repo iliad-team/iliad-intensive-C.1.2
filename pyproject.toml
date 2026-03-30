@@ -8,5 +8,6 @@ dependencies = [
   "numpy",
   "transformers",
   "datasets",
+  "wandb",
 ]
 

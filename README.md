@@ -1,7 +1,6 @@
-This course contains several self study modules on various ideas and techniques that introduce some of the more practical aspects of ML Research. I assume you are familar with the basics of python and pytorch, and could write a small experiment in your field of interest.
+This course contains several self study modules on various ideas and techniques that introduce some of the more practical aspects of ML Research. I assume you are familar with the basics of python and pytorch, and could write a small experiment in your field of interest with AI assistance.
 
 We'll consider the sort of issues that you might face after you've written a first pass at an experiment, and are getting serious about getting something useful out of it, and give you some standard solutions and tools to try. The whole is to give you the knowledge to help guide your agents and some familarity.
-
 
 
 # How to use this course
@@ -10,11 +9,11 @@ I've split the course into several indepdendent modules. Each starts from simple
 
 It's up to you how much you rely on coding agents. Feel freel to have them write the majority of the code, if you feel you can still understand the purpose behind it. You may get the most value from a quick skim without any exercises at all!
 
-I've rated modules with ⭐s for how generally useful they are. But you should consider what is likely going to be relevant to your work.
+I've rated modules with ⭐s for how generally useful they are. But you should consider what is likely going to be relevant to your work. E.g. If you use slurm or another HPC platform, then learning about Runpod will not be helpful. If you don't use pytorch or GPUs, then avoid that material, etc.
 
 # Prequisites
 
-Familiar with Python and Pytorch, git, and coding agents.
+Familiar with Python and pytorch, git, and coding agents.
 
 Most of the modules build off a training loop example, it helps to be comfortable with that.
 
@@ -32,9 +31,9 @@ It's straightforward to run things on your laptop of Google Colab, but sooner of
 
 Experiments can often be long running, and leave around a lot of datafiles. Weights and biases (wandb) is a popular tool for monitoring running experiments and organizing the results.
 
-## [Distributed Computing](docs/distributed_computing.md) ⭐
+## [Distributed Computing](docs/distributed_computing.md) ⭐⭐
 
-Experiments under realistic conditions often involve large models or amounts of data. This module introduces torch.distributed, ways of spreading work between multiple GPUs, and introduces some discussion on GPU memory.
+Experiments under realistic conditions often involve large models or amounts of data. This module discusses the concerns you are likely to face, gives a brief intro to managing memory, and introduces torch.distributed a way of spreading work between multiple GPUs.
 
 ## [Concurrent Computing](docs/concurrent_computing.md) ⭐⭐
 
