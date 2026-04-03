@@ -57,9 +57,12 @@ After a bit of time, you should be able to see your instance in the [list of pod
 
 <img src="images/runpod_pod_list.png" />
 
-⚠️ Remember to Stop **and Terminate** your pod when you are done, as Runpod will be billing you until you do so. 
 
-⚠️ Stopping a pod deletes all data not in the `/workspace` folder, and Terminating a pod will delete even that, unless it's a network storage. So be careful!
+> [!IMPORTANT]
+> Remember to Stop **and Terminate** your pod when you are done, as Runpod will be billing you until you do so. 
+
+> [!IMPORTANT]
+> Stopping a pod deletes all data not in the `/workspace` folder, and Terminating a pod will delete even that, unless it's a network storage. So be careful!
 
 
 ## Connecting to a Pod with VS Code
@@ -81,7 +84,7 @@ You know you are successful if you the bottom left looks similar to this:
 
 Now you can browse and create files in VSCode, and open a terminal from the VS Code menu. You can also open terminals via the ssh command that runpod supplies. We can use this to customize our setup.
 
-First install some additional tools that runpod's default image does not supply: `apt update && apt install -y less tmux ncdu curl jq`. Then follow the instructions in (Setup)[setup.md].
+First install some additional tools that runpod's default image does not supply: `apt update && apt install -y less tmux ncdu curl jq psmisc`. Then follow the instructions in (Setup)[setup.md].
 
 After doing so, you may need to run VS Code's command "Python: Select Interpreter" to select the newly created environment (`./.venv/bin/python`). Or the command "Developer: Reload Window".
 

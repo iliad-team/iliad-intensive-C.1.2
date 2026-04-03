@@ -5,7 +5,9 @@ Experiments under realistic conditions often involve large models or amounts of 
 
 You should probably work through the [Runpod exercise](runpod_remote.md) before this one, as you'll need easy access to a machine with multiple GPUs.
 
-Note: This module is only really applicable if your code is using GPUs directly, or you are trying to configure packages/tools like [hugginface.Trainer](https://huggingface.co/learn/llm-course/chapter3/3)/[vLLM](https://docs.vllm.ai/en/latest/) which do so for you. Otherwise, consider reading the [Concurrent Computing](concurrent_computing.md) module instead.
+
+> [!NOTE]
+> This module is only really applicable if your code is using GPUs directly, or you are trying to configure packages/tools like [hugginface.Trainer](https://huggingface.co/learn/llm-course/chapter3/3)/[vLLM](https://docs.vllm.ai/en/latest/) which do so for you. Otherwise, consider reading the [Concurrent Computing](concurrent_computing.md) module instead.
 
 # Background
 
@@ -48,17 +50,13 @@ Batch size can sometimes alter the actual behaviour of your experiment, if you a
 ## torch.distributed and Distributed Data Parallel
 
 
-The execution of **`torch.distributed`** takes some getting used to. It runs n different processes of your python program, each operating in lock step. Hence when you write a print statement, you'll see `n` lines printed. If you want something to happen once, you must check the rank of your current process, which will be an integer between 0 and n-1. 
+The execution of **`torch.distributed`** takes some getting used to. It runs n different processes of your python program, each operating in lock step. Hence when you write a print statement, you'll see `n` lines printed. If you want something to happen once, you must check the **rank** of your current process, which will be an integer between 0 and n-1. 
 
 Typically torch.distributed runs one process for each GPU available, and use special functions to transfer or shard data across different processes. [ARENA has a good tutorial on these functions](https://learn.arena.education/chapter0_fundamentals/03_optimization/3-distributed-training/), but they're not always needed as torch also comes with modules that handle most of it for you.
 
-**Distributed Data Parallel** (DDP) is one of the most basic distributed setups. In this case, each GPU holds an identical copy of the model, but the batch of data to be run is subdivided, and a fraction sent to each machine (called **sharding**). That means you can use it to distribute computation, but it won't help much lowering the memory usage of a large model.
+**Distributed Data Parallel** (DDP) is one of the most basic distributed setups. In this case, each GPU holds an identical copy of the model, but each recieves a different batch of data. When it comes to training, the gradients from each GPU need to be summed together, then distributed back to each GPU, an operation called all-reduce. DDP is effective for using larger batches or speeding computation, but it won't help much lowering the memory usage of a large model.
 
-torch's module for DDP handles most of the complexity for you. It wraps a model, so that internally when you use it:
-* Subdivides the batch and sends each shard to a GPU (**broadcasting**)
-* Runs the model per-GPU
-* Concatenates the results on the master gpu (**gathering**)
-* For training: sums the per-GPU gradients, and copies to all gpus (**all-reduce**), then apply identical gradient updates on each GPU
+torch supplies a module for DDP that wraps an existing pytorch model. It handles the gradient reduction, so you can mostly treat it like a normal torch model. But you are responsible for ensuring each GPU recieves different input data. In the example solution, this is handled by randomly shuffling the data, but this isn't the only way.
 
 # Exercise
 
@@ -70,36 +68,46 @@ Follow this tutorial for getting DDP and torch.distributed working on `src/train
 
 You can omit the last two sections: Model Paralleism is for larger models than this exercise, and torchrun mostly becomuse useful when distributing over mutiple machines.
 
+> [!NOTE]
+> If you get error `torch.distributed.DistNetworkError: The server socket has failed to listen on any local network address`, then torch.distributed as failed to clean up properly. Kill any running processes with `killall python`.
+
 To see any performance benefit, you'll need to rent a machine with at least two GPUs. 
-
-In ideal cases, you should see things twice as fast. Play around with the batch size - larger batches should be possible because only fraction of the batch is on each GPU. For easy comparisons, you can run your code while restricting the available GPUs: type `CUDA_VISIBLE_DEVICES=0 <your usual run command>` and the code will only use the first GPU in the system.
-
 
 ## Example
 
+For easy comparisons, you can run your code while restricting the available GPUs: type `CUDA_VISIBLE_DEVICES=0 <your usual run command>` and the code will only use the first GPU in the system.
+
+To make a fair comparison when running with two GPUs, we halve the batch size. That way each step is doing as much work as before, just faster. 
+
 ```bash
-root@c8c62732cc16:~/illiad-ml-eng-track-b# nvidia-smi -L
+$ nvidia-smi -L
 GPU 0: NVIDIA A40 (UUID: GPU-4920aac8-bb15-e692-88cb-866e317391e6)
 GPU 1: NVIDIA A40 (UUID: GPU-ace3f7f0-3fe9-6dbd-01b9-0342b213cd76)
 
-(simple-project) root@c8c62732cc16:~/illiad-ml-eng-track-b# time python src/solutions/ddp_train.py --max-steps 100
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-parameters: 11.45M
-`loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
-We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
-You may ignore this warning if your `pad_token_id` (50256) is identical to the `bos_token_id` (50256), `eos_token_id` (50256), or the `sep_token_id` (None), and your input is not padded.
-step   20 | train_loss 9.1044
-step   40 | train_loss 7.6095
-step   60 | train_loss 6.4364
-step   80 | train_loss 6.3126
-step  100 | train_loss 5.8680
-[eval] step  100 | val_loss 5.8352 | ppl 342.15
-Writing model shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  9.42it/s]
-[ckpt] saved checkpoints/final
+$ time CUDA_VISIBLE_DEVICES=0 python src/solutions/ddp_train.py --max-steps 300 --batch-size 200
+...
+[eval] step  300 | val_loss 4.6315 | ppl 102.67
+real    1m33.097s
 
-real    0m15.266s
-user    0m14.526s
-sys     0m2.027s
+$ time CUDA_VISIBLE_DEVICES=0,1 python src/solutions/ddp_train.py --max-steps 300 --batch-size 100
+...
+[eval] step  300 | val_loss 4.6033 | ppl 99.82
+real    0m55.109s
+```
+
+We could also have kept the same per-gpu batch size, then there would be no speedup, but each batch would make further progress in training (lower validation loss).
+
+```bash
+$ time CUDA_VISIBLE_DEVICES=0,1 python src/solutions/ddp_train.py --max-steps 300 --batch-size 200
+...
+[eval] step  300 | val_loss 4.5349 | ppl 93.22
+real    1m34.388s
+```
+
+# Stretch Goals
+
+* Try to get a multi-machine setup working with torchrun.
+* Try [ARENA](https://learn.arena.education/chapter0_fundamentals/03_optimization/3-distributed-training/) tutorial.
 
 
 # Further Reading

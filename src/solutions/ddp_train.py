@@ -6,14 +6,6 @@ Follows PyTorch's DDP tutorial: process group setup, one DDP replica per process
 DistributedSampler for the training set, save checkpoints on one rank, and
 torchrun/torch.distributed.run for launch.
 
-Single-GPU / no launcher (same as src/train.py):
-
-  uv run src/solutions/ddp_train.py
-
-Multi-GPU on one machine (example: 2 processes):
-
-  uv run torchrun --standalone --nproc_per_node=2 src/solutions/ddp_train.py
-
 See: https://docs.pytorch.org/tutorials/intermediate/ddp_tutorial.html
 """
 
@@ -43,24 +35,19 @@ def set_seed(seed: int) -> None:
         torch.cuda.manual_seed_all(seed)
 
 
-def setup_process_group() -> tuple[bool, int, int, torch.device]:
-    """Initialize distributed training when launched with torchrun (LOCAL_RANK set)."""
-    if "LOCAL_RANK" not in os.environ:
-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        return False, 0, 0, device
+def setup(rank, world_size):
+    os.environ['MASTER_ADDR'] = 'localhost'
+    os.environ['MASTER_PORT'] = '12355'
 
-    local_rank = int(os.environ["LOCAL_RANK"])
-    rank = int(os.environ["RANK"])
+    # We want to be able to train our model on an `accelerator <https://pytorch.org/docs/stable/torch.html#accelerators>`__
+    # such as CUDA, MPS, MTIA, or XPU.
+    acc = torch.accelerator.current_accelerator()
+    backend = torch.distributed.get_default_backend_for_device(acc)
+    # initialize the process group
+    dist.init_process_group(backend, rank=rank, world_size=world_size)
 
-    if torch.cuda.is_available():
-        torch.cuda.set_device(local_rank)
-        dist.init_process_group(backend="nccl")
-        device = torch.device(f"cuda:{local_rank}")
-    else:
-        dist.init_process_group(backend="gloo")
-        device = torch.device("cpu")
-
-    return True, local_rank, rank, device
+def cleanup():
+    dist.destroy_process_group()
 
 
 def cleanup_process_group() -> None:
@@ -141,7 +128,6 @@ def run_training_loop(
     args: argparse.Namespace,
     device: torch.device,
     *,
-    ddp: bool,
     rank: int,
     train_sampler: DistributedSampler | None,
 ) -> None:
@@ -149,8 +135,7 @@ def run_training_loop(
 
     train_iter = iter(train_loader)
     train_epoch = 0
-    raw = unwrap_model(model)
-    params_m = sum(p.numel() for p in raw.parameters()) / 1e6
+    params_m = sum(p.numel() for p in unwrap_model(model).parameters()) / 1e6
     if rank == 0:
         print(f"parameters: {params_m:.2f}M")
 
@@ -174,23 +159,22 @@ def run_training_loop(
         torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.max_grad_norm)
         optimizer.step()
 
-        if step % cfg.log_interval == 0 and rank == 0:
-            print(f"step {step:4d} | train_loss {loss.item():.4f}")
+        if step % cfg.log_interval == 0:
+            print(f"rank {rank:2d} | step {step:4d} | train_loss {loss.item():.4f}")
 
         if step % cfg.eval_interval == 0 or step == cfg.max_steps:
             if rank == 0:
                 val_loss = estimate_loss(model, val_loader, device)
                 ppl = math.exp(val_loss) if not math.isnan(val_loss) and val_loss < 20 else float("inf")
                 print(f"[eval] step {step:4d} | val_loss {val_loss:.4f} | ppl {ppl:.2f}")
-            if ddp:
-                dist.barrier()
+            dist.barrier()
 
-        if args.save_every > 0 and step % args.save_every == 0 and rank == 0:
-            step_dir = checkpoint_dir / f"step-{step}"
-            unwrap_model(model).save_pretrained(step_dir)
-            tokenizer.save_pretrained(step_dir)
-            print(f"[ckpt] saved {step_dir}")
-        if args.save_every > 0 and step % args.save_every == 0 and ddp:
+        if args.save_every > 0 and step % args.save_every == 0:
+            if rank == 0:
+                step_dir = checkpoint_dir / f"step-{step}"
+                unwrap_model(model).save_pretrained(step_dir)
+                tokenizer.save_pretrained(step_dir)
+                print(f"[ckpt] saved {step_dir}")
             dist.barrier()
 
 
@@ -213,7 +197,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def main() -> None:
+def main(rank: int, world_size: int) -> None:
     args = parse_args()
     cfg = TrainConfig(
         max_steps=args.max_steps,
@@ -222,7 +206,14 @@ def main() -> None:
         lr=args.lr,
     )
 
-    ddp, local_rank, rank, device = setup_process_group()
+    # This example doesn't support it, but when using torchrun and mulitple machines, it's
+    # important to distinguish local_rank (which GPU on this machine) from rank (which unique process counting across all machines).
+    local_rank = rank
+
+    setup(rank, world_size)
+
+    device = torch.device(f"cuda:{local_rank}") if torch.cuda.is_available() else torch.device("cpu")
+
     try:
         set_seed(args.seed)
 
@@ -236,14 +227,12 @@ def main() -> None:
         if len(train_ds) == 0 or len(val_ds) == 0:
             raise ValueError("TinyStories split is empty.")
 
-        train_sampler: DistributedSampler | None = None
-        if ddp:
-            train_sampler = DistributedSampler(train_ds, shuffle=True)
+        train_sampler = DistributedSampler(train_ds, shuffle=True)
 
         train_loader = DataLoader(
             train_ds,
             batch_size=cfg.batch_size,
-            shuffle=train_sampler is None,
+            shuffle=False,
             sampler=train_sampler,
             num_workers=args.num_workers,
             pin_memory=(device.type == "cuda"),
@@ -274,19 +263,20 @@ def main() -> None:
             eos_token_id=tokenizer.eos_token_id,
             pad_token_id=tokenizer.pad_token_id,
         )
+
+        # create model and move it to GPU with id rank
         model = AutoModelForCausalLM.from_config(config).to(device)
 
-        if ddp:
-            if device.type == "cuda":
-                model = DDP(model, device_ids=[local_rank], output_device=local_rank)
-            else:
-                model = DDP(model)
+        if device.type == "cuda":
+            model = DDP(model, device_ids=[local_rank], output_device=local_rank)
+        else:
+            model = DDP(model)
 
+        # Checkpoints are only saved on rank 0. A barrier should be inserted after every if rank == 0: block, to keep all processes in sync.
         checkpoint_dir = Path(args.checkpoint_dir)
         if rank == 0:
             checkpoint_dir.mkdir(parents=True, exist_ok=True)
-        if ddp:
-            dist.barrier()
+        dist.barrier()
 
         run_training_loop(
             model=model,
@@ -297,7 +287,6 @@ def main() -> None:
             cfg=cfg,
             args=args,
             device=device,
-            ddp=ddp,
             rank=rank,
             train_sampler=train_sampler,
         )
@@ -312,4 +301,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import torch.multiprocessing as mp
+    n_gpus = torch.accelerator.device_count()
+
+    mp.spawn(main,
+             args=(n_gpus,),
+             nprocs=n_gpus,
+             join=True)
