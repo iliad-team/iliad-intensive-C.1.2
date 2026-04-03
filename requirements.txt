@@ -1,3 +1,5 @@
+# Don't use this file, use uv instead!
+# This is a legacy way of installing python dependencies `pip install -r requirements.txt`
 torch
 numpy
 transformers

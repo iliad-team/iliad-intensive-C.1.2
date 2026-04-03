@@ -1,6 +1,6 @@
 This course contains several self study modules on various ideas and techniques that introduce some of the more practical aspects of ML Research. I assume you are familar with the basics of python and pytorch, and could write a small experiment in your field of interest with AI assistance.
 
-We'll consider the sort of issues that you might face after you've written a first pass at an experiment, and are getting serious about getting something useful out of it, and give you some standard solutions and tools to try. The whole is to give you the knowledge to help guide your agents and some familarity.
+We'll consider the sort of issues that you might face after you've written a first pass at an experiment, and are getting serious about getting something useful out of it, and give you some standard solutions and tools to try. The whole idea is to give you the knowledge to help guide your agents and some familarity.
 
 
 # How to use this course
