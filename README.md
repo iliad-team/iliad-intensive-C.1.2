@@ -15,9 +15,9 @@ I've rated modules with ⭐s for how generally useful they are. But you should c
 
 Familiar with Python and pytorch, git, and coding agents.
 
-Most of the modules build off a training loop example, it helps to be comfortable with that.
+Most of the modules build off a training loop example, it helps to be comfortable with what that's typically like in torch.
 
-If you don't start with the runpod module, you should be comfortable running things on your laptop or Google Colab.
+If you don't start with the [runpod module](docs/runpod_remote.md), you should be comfortable running things on your laptop or Google Colab. The [setup](docs/setup.md) instructions may help either way.
 
 If you have a windows machine, you may find some instructions are less accurate.
 

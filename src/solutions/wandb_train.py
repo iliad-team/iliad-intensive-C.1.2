@@ -2,7 +2,7 @@
 """
 A simple training script for a small GPT-style model with optional W&B tracking.
 
-Run with `uv run src/solutions/wandb_train.py`
+Run with `python src/solutions/wandb_train.py`
 """
 
 from __future__ import annotations
@@ -14,10 +14,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import torch
-import wandb
 from datasets import load_dataset
 from torch.utils.data import DataLoader
 from transformers import AutoModelForCausalLM, AutoTokenizer, GPT2Config
+
+import wandb
 
 
 def set_seed(seed: int) -> None:

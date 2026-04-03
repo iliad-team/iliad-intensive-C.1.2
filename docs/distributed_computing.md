@@ -75,6 +75,33 @@ To see any performance benefit, you'll need to rent a machine with at least two 
 In ideal cases, you should see things twice as fast. Play around with the batch size - larger batches should be possible because only fraction of the batch is on each GPU. For easy comparisons, you can run your code while restricting the available GPUs: type `CUDA_VISIBLE_DEVICES=0 <your usual run command>` and the code will only use the first GPU in the system.
 
 
+## Example
+
+```bash
+root@c8c62732cc16:~/illiad-ml-eng-track-b# nvidia-smi -L
+GPU 0: NVIDIA A40 (UUID: GPU-4920aac8-bb15-e692-88cb-866e317391e6)
+GPU 1: NVIDIA A40 (UUID: GPU-ace3f7f0-3fe9-6dbd-01b9-0342b213cd76)
+
+(simple-project) root@c8c62732cc16:~/illiad-ml-eng-track-b# time python src/solutions/ddp_train.py --max-steps 100
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+parameters: 11.45M
+`loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+You may ignore this warning if your `pad_token_id` (50256) is identical to the `bos_token_id` (50256), `eos_token_id` (50256), or the `sep_token_id` (None), and your input is not padded.
+step   20 | train_loss 9.1044
+step   40 | train_loss 7.6095
+step   60 | train_loss 6.4364
+step   80 | train_loss 6.3126
+step  100 | train_loss 5.8680
+[eval] step  100 | val_loss 5.8352 | ppl 342.15
+Writing model shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  9.42it/s]
+[ckpt] saved checkpoints/final
+
+real    0m15.266s
+user    0m14.526s
+sys     0m2.027s
+
+
 # Further Reading
 
 * https://bssw.io/blog_posts/a-gentle-introduction-to-gpu-programming

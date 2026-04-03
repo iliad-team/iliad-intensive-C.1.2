@@ -18,7 +18,7 @@ wandb: Paste your API key and hit enter:
 wandb: Appending key for api.wandb.ai to your netrc file: /root/.netrc
 wandb: W&B API key is configured. Use `wandb login --relogin` to force relogin
 
-$ uv run src/solutions/wandb_train.py
+$ python src/solutions/wandb_train.py
 ...
 [ckpt] saved checkpoints/final
 wandb: Adding directory to artifact (checkpoints/final)... Done. 0.1s

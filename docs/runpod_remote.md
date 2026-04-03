@@ -71,7 +71,7 @@ Then follow the instructions here, skipping any SSH setup you've already done.
 https://docs.runpod.io/pods/configuration/connect-to-ide
 
 
-## Next Steps
+## Setting up your pod
 
 The runpod docs end with opening the empty `/workspace` directory.
 
@@ -79,11 +79,11 @@ You know you are successful if you the bottom left looks similar to this:
 
 <img src="images/vscode_remote_indicator.png" />
 
-Now you can browse and create files in VSCode, and open a terminal from the menu.
+Now you can browse and create files in VSCode, and open a terminal from the VS Code menu. You can also open terminals via the ssh command that runpod supplies. We can use this to customize our setup.
 
-From here, you should find out how to clone this repository (https://github.com/BorisTheBrave/illiad-ml-eng-track-b.git) into the remote, and open it as a folder.
+First install some additional tools that runpod's default image does not supply: `apt update && apt install -y less tmux ncdu curl jq`. Then follow the instructions in (Setup)[setup.md].
 
-Use the built-in terminal open a remote termianl. a python command. You should be able to run `uv run src/train.py` to run the training script used by some other modules. After doing so, you may need to run VS Code's command "Python: Select Interpreter" to select the newly created environment (`./.venv/bin/python`). uv is described more in [another module](python_ml_ecosystem.md).
+After doing so, you may need to run VS Code's command "Python: Select Interpreter" to select the newly created environment (`./.venv/bin/python`). Or the command "Developer: Reload Window".
 
 # Stretch Goals
 
