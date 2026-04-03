@@ -10,7 +10,7 @@ Using ssh and VS Code Remote as described is suitable for quite a few use cases.
 
 For small scale and independent research, it is common to rent machines from cloud service providers. These supply a range of machines (called instances, or nodes). To run operations on these machines you must send connect to them and send instructions in a command-line terminal. This gets annoying quickly, so typically you'll interact with these machines through the Remote-SSH extension of VSCode, which makes working on these instances feel very similar to working on your local machine.
 
-For this tutorial, we use a provider called Runpod who are pretty reliable. But there are many to choose from. Runpod calls individual instances "pods".
+For this tutorial, we use a provider called Runpod who are pretty reliable. But there are many providers to choose from. Runpod calls individual instances "pods", but this is not universal terminology.
 
 ## Getting a Runpod Account
 

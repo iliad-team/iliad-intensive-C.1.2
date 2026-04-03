@@ -3,7 +3,9 @@
 
 Experiments under realistic conditions often involve large models or amounts of data. This module discusses the concerns you are likely to face, gives a brief intro to managing memory, and introduces torch.distributed a way of spreading work between multiple GPUs.
 
-This module is only really applicable if your code is using GPUs directly, or you are trying to configure libraries/tools like hugginface.Trainer/vLLM which do so for you. Otherwise, consider reading the [Concurrent Computing](concurrent_computing.md) module instead.
+You should probably work through the [Runpod exercise](runpod_remote.md) before this one, as you'll need easy access to a machine with multiple GPUs.
+
+Note: This module is only really applicable if your code is using GPUs directly, or you are trying to configure packages/tools like [hugginface.Trainer](https://huggingface.co/learn/llm-course/chapter3/3)/[vLLM](https://docs.vllm.ai/en/latest/) which do so for you. Otherwise, consider reading the [Concurrent Computing](concurrent_computing.md) module instead.
 
 # Background
 
@@ -43,9 +45,38 @@ Thus simply tuning the batch size to be smaller is the easiest intervention here
 
 Batch size can sometimes alter the actual behaviour of your experiment, if you are doing a gradient step after each batch. In this case, use gradient accumulation instead, which decouples the amount of data evaluated at once (the micro-batch) from the main training loop (the batch).
 
+## torch.distributed and Distributed Data Parallel
+
+
+The execution of **`torch.distributed`** takes some getting used to. It runs n different processes of your python program, each operating in lock step. Hence when you write a print statement, you'll see `n` lines printed. If you want something to happen once, you must check the rank of your current process, which will be an integer between 0 and n-1. 
+
+Typically torch.distributed runs one process for each GPU available, and use special functions to transfer or shard data across different processes. [ARENA has a good tutorial on these functions](https://learn.arena.education/chapter0_fundamentals/03_optimization/3-distributed-training/), but they're not always needed as torch also comes with modules that handle most of it for you.
+
+**Distributed Data Parallel** (DDP) is one of the most basic distributed setups. In this case, each GPU holds an identical copy of the model, but the batch of data to be run is subdivided, and a fraction sent to each machine (called **sharding**). That means you can use it to distribute computation, but it won't help much lowering the memory usage of a large model.
+
+torch's module for DDP handles most of the complexity for you. It wraps a model, so that internally when you use it:
+* Subdivides the batch and sends each shard to a GPU (**broadcasting**)
+* Runs the model per-GPU
+* Concatenates the results on the master gpu (**gathering**)
+* For training: sums the per-GPU gradients, and copies to all gpus (**all-reduce**), then apply identical gradient updates on each GPU
+
 # Exercise
+
+In this exercise, we'll adapt the `src/train.py` to use `torch.distributed`, and configure it to run Distributed Data Parallel.
+
+Follow this tutorial for getting DDP and torch.distributed working on `src/train.py`. 
+
+**https://docs.pytorch.org/tutorials/intermediate/ddp_tutorial.html**
+
+You can omit the last two sections: Model Paralleism is for larger models than this exercise, and torchrun mostly becomuse useful when distributing over mutiple machines.
+
+To see any performance benefit, you'll need to rent a machine with at least two GPUs. 
+
+In ideal cases, you should see things twice as fast. Play around with the batch size - larger batches should be possible because only fraction of the batch is on each GPU. For easy comparisons, you can run your code while restricting the available GPUs: type `CUDA_VISIBLE_DEVICES=0 <your usual run command>` and the code will only use the first GPU in the system.
+
 
 # Further Reading
 
 * https://bssw.io/blog_posts/a-gentle-introduction-to-gpu-programming
 * https://docs.modular.com/mojo/manual/gpu/architecture/
+* https://learn.arena.education/chapter0_fundamentals/03_optimization/3-distributed-training/
