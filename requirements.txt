@@ -3,3 +3,4 @@ numpy
 transformers
 datasets
 wandb
+ipykernel

@@ -11,3 +11,8 @@ dependencies = [
   "wandb",
 ]
 
+[dependency-groups]
+dev = [
+    "ipykernel>=7.2.0",
+]
+
