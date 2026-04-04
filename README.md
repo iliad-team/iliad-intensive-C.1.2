@@ -9,7 +9,7 @@ I've split the course into several indepdendent modules. Each starts from simple
 
 It's up to you how much you rely on coding agents. Feel freel to have them write the majority of the code, if you feel you can still understand the purpose behind it. You may get the most value from a quick skim without any exercises at all!
 
-I've rated modules with ⭐s for how generally useful they are. But you should consider what is likely going to be relevant to your work. E.g. If you use slurm or another HPC platform, then learning about Runpod will not be helpful. If you don't use pytorch or GPUs, then avoid that material, etc. If a module is especially useful, check out the Further Reading and Strech goal sections in the end.
+I've rated modules with ⭐s for how generally useful they are. But you should consider what is likely going to be relevant to your work. E.g. If you use slurm or another HPC platform, then learning about Runpod will not be helpful. If you don't use pytorch or GPUs, then avoid that material, etc. If a module is especially useful, spend more time in the Further Reading and Strech Goal sections.
 
 # Prequisites
 
