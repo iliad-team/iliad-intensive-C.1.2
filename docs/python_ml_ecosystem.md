@@ -6,6 +6,8 @@ You don't need to be familiar with many of these. But you should know they exist
 
 Often it's useful to have a common *starting project* with useful tooling pre-installed, so you don't need think about it. You can find a large and very opinionated one at https://github.com/safety-research/safety-tooling/.
 
+I start with python generic tools, and move on to more ML and AI specific ones nearer the end.
+
 
 ## Package management: [uv](https://docs.astral.sh/uv/)
 
@@ -49,15 +51,12 @@ load_dotenv()
 
 # Actually read an environment variable
 my_env_var = os.environ["MY_ENV_VAR"]
+my_env_var = os.environ.get("MY_ENV_VAR", "default value")
 ```
 
 
 > [!NOTE]
 > I've only really scratched the surface of security concerns here. Please speak to a professional if you have a greater need to protect things.
-
-### Exercise
-
-[TODO]
 
 ## Managing configuration objects: [dataclass](https://docs.python.org/3/library/dataclasses.html) or [pydantic](https://docs.pydantic.dev/latest/)
 
@@ -274,8 +273,54 @@ While this sounds cosmetic, this is actually pretty important once you start wor
 
 Typically, you'd ask your agent to set up ruff lint and formater, with a pre-commit hook and github action (so that it runs every time you commit, and github will also check it).
 
+## Huggingface
+
+Hugging face supplies an excellent set of packages for ML work. However, they are often designed around "standard" ML operations, so you may not get as much milage out of them as you hope.
+
+Huggingface is also a repository for storing datasets, models and other artifacts, you can read mroe on that in [Publishing Your Project](publishing_your_project.md). 
+
+The key packages to know
+
+* [transformers](https://huggingface.co/docs/datasets/index) - implementations of every open source model architectures. Not the fastest or most flexible, but an excellent common ground
+* [datasets](https://huggingface.co/docs/datasets/index) - efficiently load and manipulate large collections of data
+* [PEFT](https://huggingface.co/docs/peft/index) - Parameter Efficient Fine Tuning. This integrates LoRA into the transformers library. This is an effective way to fine tune models.
+* [accelerate](https://huggingface.co/docs/accelerate/usage_guides/explore) - handles some of the faff around supporting different / multiple devices.
+
+
+### Exercise
+
+Change `train.py` to load a pre-trained model instead of random weights. Then training is essentually fine tuning and much more effective.
+
+## [TransformerLens](https://transformerlensorg.github.io/TransformerLens/)
+
+Like huggingface transformers, this is a library supplying standard open source models. But the model internals are deliberately exposed in a way that is convenient for inspection and intervention.
+
+This is one of the primary tools used by Mechanistic Iterpretability researchers, and will be covered more on a different day of Illiad.
+
+Other libraries that are strong for Mechanistic Interpretability include
+* [NNsight](https://nnsight.net/) - describe your intervention with python code, then submit it to a cluster
+* [SAELens](https://github.com/decoderesearch/SAELens) - transformerlens, but for sparse auto-encoders.
+* [pyvene](https://github.com/stanfordnlp/pyvene) - apply interventions to any pytorch module
+* [mishax](https://github.com/google-deepmind/mishax) - make targeted edits to any other python package (advanced)
+
+## [Inspect](https://inspect.aisi.org.uk/)
+
+[Inspect](https://inspect.aisi.org.uk/) lets you run evaluations against models. Evaluations are banks of questions designed to check model behaviour. The results are recorded in traces that can be easiliy viewed and shared.
+
+As inspect can be run against local models as well as inference APIs, it can be used to evaluate the results of experiments too.
+
+## [vLLM](https://docs.vllm.ai/en/stable/)
+
+[vLLM](https://docs.vllm.ai/en/stable/) is a inference engine for LLMs. You'll find it much easier and faster to use than, say, writing python code using huggingface transformers. It supports a variety of model architectures, and supports custom weights and LoRAs. But it doesn't let you intervene or inspect internals, limiting its use for mech interp.
+
+You can use `vllm serve` to expose a standard API for your model. That lets you plug in any other model, such as inspect.
+
+## [LiteLLM](https://docs.litellm.ai/)
+
+[LiteLLM](https://docs.litellm.ai/) give a consistent routing layer so you can call different model suppliers (e.g. openai, anthropic) without having to write custom code for each one. You can also use [inspect](https://inspect.aisi.org.uk/), which has [similar feature](https://inspect.aisi.org.uk/models.html#model-api) inside.
+
+[openrouter](https://openrouter.ai/) offers a similar service, but as an API rather than a python package. This saves you from having to make a separate account with each provider, but they charge for this service.
 
 ## Further reading
-
 
 I highly recommend [Tips and Code for Empirical Research Workflows](https://www.alignmentforum.org/posts/6P8GYb4AjtPXx6LLB/tips-and-code-for-empirical-research-workflows) for a more opinionated getting started guide.
