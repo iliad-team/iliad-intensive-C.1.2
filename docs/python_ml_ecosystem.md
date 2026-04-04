@@ -1,4 +1,4 @@
-## The Python and ML Ecosystem
+# The Python and ML Ecosystem
 
 Given an empty project, agents often rely on the built in python tooling. But python has a huge amount of packages available. This module introduces some of the common ones.
 
@@ -97,7 +97,12 @@ def train(cfg: Config):
 
 In the first case, `cfg` is a `dict`. Dicts are a very convient way of storing data. But they are too flexible - an agent sees them, and it cannot be certain what the dict is going to contain. What you need is a way to declare exactly what cfg can and cannot contain. Then any code using it needs to have far fewer checks, and additionally, anyone reading the code (human or agent) will be able to easily figure out what data is available without having to read a lot of code.
 
-There's two popular packages for this. dataclasses is built in to python, and is a fairly simple mechanism:
+> [!NOTE]
+> Classes are used for a lot more than data in python. But your agent will have better intuitions about other use cases.
+
+There's two popular packages for storing data in a typed class. 
+
+**dataclasses** is built in to python, and is a fairly simple mechanism:
 
 ```python
 from dataclasses import dataclass
@@ -105,9 +110,9 @@ from dataclasses import dataclass
 # Define the dataclasses
 @dataclass
 class SampleArgs:
-    num_steps
-    batch_size = 8
-    lr = 0.01
+    num_steps: int
+    batch_size: int = 8
+    lr: float = 0.01
 
 # Create a dataclass from a dict
 sample_args_dict = {'num_steps': 100}
@@ -120,10 +125,157 @@ print(sample_args)
 
 The dataclass will check that there are no extra fields and fill in any missing default values.
 
-It *does not* check types.
+You can add `: int` after a field to hint that it contains an int, but dataclasse will not actually check this. This makes dataclass somewhat awkward for nested classes.
+
+Instead, I prefer **pydantic**, which operates very similarly:
+
+```python
+from pydantic import BaseModel
+
+class SampleArgs(BaseModel):
+    num_steps: int
+    batch_size: int = 8
+    lr: float = 0.01
 
 
-In python, you can follow most declarations with a `: type` to declare that the thing is of a give type. This is purely an annotation, it has no effect on program operation. So you could declare a variable `cfg: Config` to hint to readers that 
+class Config(BaseModel):
+    sample_args: SampleArgs
+    name: str | None = None
 
-> [!NOTE]
-> Classes are used for a lot more than data in python. But your agent will have better intuitions about other use cases.
+config_dict = {'sample_args': {'num_steps': 100}}
+
+cfg = Config.model_validate(config_dict)
+
+print(cfg)
+# sample_args=SampleArgs(num_steps=100, batch_size=8, lr=0.01) name=None
+
+
+Config(sample_args={})
+# ValidationError: 1 validation error for Config
+# sample_args.num_steps
+#   Field required [type=missing, input_value={}, input_type=dict]
+```
+
+Pydantic will check each field against the given type, including having other pydantic models. It has lots of settings customizing the validation and class.
+
+Pydantic is especially excellent when loading json or yaml files, as it will check *up front* that everything is correct. That stops you having confusing errors halfway through a run, when you discover a field is missing.
+
+```python
+from pathlib import Path
+import yaml
+
+def load_cfg(path: str | Path) -> Config:
+    cfg = yaml.safe_load(Path(path).read_text())
+    return Config(**cfg)
+
+```
+
+> [!CAUTION]
+> Both pydantic and dataclasses support *default values* for your fields. These are ok to use, but it's a bad idea to ever change defaults. 
+> This will retroactively change the meaning of your old config files, and will cause a lot of confusion.
+
+
+
+### Exercise
+
+Update `src/train.py` from dataclasses to pydantic. Add some validation (e.g. lr should be greater than 0) and load the config from a yaml file instead of the commandline. Create an example config file and use it.
+
+
+## yaml
+
+yaml is a very popular file format for storing configuration. It's designed to be easily read and updated in text editors. It gets translated to a nested series of python dict and list objects.
+
+```yaml
+name: test
+
+sampler_args:
+  num_steps: 20
+
+schedule:
+  - progress: 0
+    lr: 0.01
+  - progress: 50
+    lr: 0.005
+  - progress: 100
+    lr: 0.001
+```
+
+Could be loaded into python as:
+
+```python
+import yaml
+
+with open("cfg.yaml", "r") as f:
+    cfg = yaml.safe_load(f)
+```
+
+giving an object like
+```python
+{
+    "name": "test"
+    "sampler_args": {
+        "num_steps": 20
+    },
+    "schedule": [
+        {
+            "progress": 0,
+            "lr": 0.01,
+        },
+        {
+            "progress": 50,
+            "lr": 0.005,
+        },
+        {
+            "progress": 100,
+            "lr": 0.001,
+        },
+    ]
+}
+```
+
+yaml has some advanced features, but they are almost never used in practice.
+
+### Exericse
+
+Do the exercise from the pydantic section.
+
+## [tqdm](https://github.com/tqdm/tqdm)
+
+tqdm adds progress bars to ongoing work. It's very simple to use:
+
+```python
+from tqdm import tqdm
+for i in tqdm(range(10000)):
+    ...
+```
+
+```
+76%|████████████████████████        | 7568/10000 [00:33<00:10, 229.00it/s]
+```
+
+Use this liberally. There's nothing worse than running an experiment, discovering it is taking longer than expected, but having no idea if it's worth killing or not.
+
+Some tips:
+
+1) you can import `from tqdm.auto import tqdm`. This behaves identically, but it'll show a nicer display in notebooks and other tools that support it.
+
+2) You can set enviroment variable `TQDM_DISABLE=1` to disable all tqdm output. This can be useful in situations where the tqdm output starts spamming.
+
+### Exercise
+
+Add tqdm to `src/train.py`. You may want to use the `count` keyword argument of tqdm.
+
+
+## [ruff](https://docs.astral.sh/ruff/)
+
+ruff is a linter/formatter for python code. It will automatically neaten up your code for you, e.g. standardizing whitespace, ordering imports, etc. [black](https://black.readthedocs.io/en/stable/) is a popular alternative.
+
+While this sounds cosmetic, this is actually pretty important once you start working on a project with collaboration with others. By having consistent formatting, you are less likely to run into merge conflicts and the uniform style will make it easier to read each others code.
+
+Typically, you'd ask your agent to set up ruff lint and formater, with a pre-commit hook and github action (so that it runs every time you commit, and github will also check it).
+
+
+## Further reading
+
+
+I highly recommend [Tips and Code for Empirical Research Workflows](https://www.alignmentforum.org/posts/6P8GYb4AjtPXx6LLB/tips-and-code-for-empirical-research-workflows) for a more opinionated getting started guide.
