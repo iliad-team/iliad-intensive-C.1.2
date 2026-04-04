@@ -9,6 +9,8 @@ dependencies = [
   "transformers",
   "datasets",
   "wandb",
+  "litellm>=1.83.2",
+  "python-dotenv>=1.0.0",
 ]
 
 [dependency-groups]

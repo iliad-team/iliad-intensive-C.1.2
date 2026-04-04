@@ -315,6 +315,8 @@ As inspect can be run against local models as well as inference APIs, it can be 
 
 You can use `vllm serve` to expose a standard API for your model. That lets you plug in any other model, such as inspect.
 
+[ollama](https://ollama.com/) is an alternative to vllm. 
+
 ## [LiteLLM](https://docs.litellm.ai/)
 
 [LiteLLM](https://docs.litellm.ai/) give a consistent routing layer so you can call different model suppliers (e.g. openai, anthropic) without having to write custom code for each one. You can also use [inspect](https://inspect.aisi.org.uk/), which has [similar feature](https://inspect.aisi.org.uk/models.html#model-api) inside.

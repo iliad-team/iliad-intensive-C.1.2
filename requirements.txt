@@ -6,3 +6,5 @@ transformers
 datasets
 wandb
 ipykernel
+litellm
+python-dotenv
