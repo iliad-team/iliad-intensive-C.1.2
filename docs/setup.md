@@ -10,7 +10,7 @@ If you are following the [runpod module](runpod_remote.md) then you want to set 
 
 # clone the repository of this tutorial
 cd YOUR_DIRECTORY
-git clone https://github.com/BorisTheBrave/illiad-ml-eng-track-b.git illiad-exercises
+git clone https://github.com/iliad-team/iliad-intensive-C.1.2.git illiad-exercises
 cd illiad-exercises
 
 # install uv
