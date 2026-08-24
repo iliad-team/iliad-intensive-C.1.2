@@ -1,6 +1,6 @@
 # Quick Setup
 
-Most of the these tutorials assume are familiar with python tools. If not, here's a quick set of commands to get you going.
+Most of these tutorials assume you are familiar with python tools. If not, here's a quick set of commands to get you going.
 
 If you are following the [runpod module](runpod_remote.md) then you want to set up your pod first, then run these on a remote terminal.
 
@@ -23,14 +23,14 @@ uv sync
 . .venv/bin/activate
 
 
-# Now you are free to run any scripts you lie
+# Now you are free to run any scripts you like
 python src/train.py
 ```
 
 More details on uv are available in [another module](python_ml_ecosystem.md).
 
 
-Sometimes you need a different version of pytorch. It's a fiddly library for reasons. I've found the simplest solution is to use uv's automode. But you can of course feed any errors into your agent and they'll probably be able to address.
+Sometimes you need a different version of pytorch. It's a fiddly library for reasons. I've found the simplest solution is to use uv's automode. But you can of course feed any errors into your agent and they'll probably be able to address it.
 
 ```bash
 uv pip uninstall torch
