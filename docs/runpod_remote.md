@@ -2,13 +2,13 @@
 
 Motivation:
 
-It's straightforward to run things on your laptop of Google Colab, but sooner of later, you'll need hardware with particular GPUs, that you can leave running for extended periods. This module shows you how to rent an instance from a cloud service, and easily work with it via VSCode (or Cursor).
+It's straightforward to run things on your laptop or Google Colab, but sooner or later, you'll need hardware with particular GPUs, that you can leave running for extended periods. This module shows you how to rent an instance from a cloud service, and easily work with it via VSCode (or Cursor).
 
-Using ssh and VS Code Remote as described is suitable for quite a few use cases. But another common way of accessing compute is using a "HPC clusters", which expect you to organize your work into jobs, and you rarely get long term access to a fixed amount of hardware, which is not covered here.
+Using ssh and VS Code Remote as described is suitable for quite a few use cases. But another common way of accessing compute is using an "HPC cluster", which expect you to organize your work into jobs, and you rarely get long term access to a fixed amount of hardware, which is not covered here.
 
 # Exercise
 
-For small scale and independent research, it is common to rent machines from cloud service providers. These supply a range of machines (called instances, or nodes). To run operations on these machines you must send connect to them and send instructions in a command-line terminal. This gets annoying quickly, so typically you'll interact with these machines through the Remote-SSH extension of VSCode, which makes working on these instances feel very similar to working on your local machine.
+For small scale and independent research, it is common to rent machines from cloud service providers. These supply a range of machines (called instances, or nodes). To run operations on these machines you must connect to them and send instructions in a command-line terminal. This gets annoying quickly, so typically you'll interact with these machines through the Remote-SSH extension of VSCode, which makes working on these instances feel very similar to working on your local machine.
 
 For this tutorial, we use a provider called Runpod who are pretty reliable. But there are many providers to choose from. Runpod calls individual instances "pods", but this is not universal terminology.
 
@@ -44,10 +44,10 @@ You can leave most settings unchanged, here are the settings most relevant to yo
    * Image: This determines what is pre-installed on your instance
 
  * Region: You'll find your instance more responsive if you are in the same region as it.
- * Network volume: a Runpod feature to allow sevaral pods to share the same disk storage, allowing easy transfer of files.
+ * Network volume: a Runpod feature to allow several pods to share the same disk storage, allowing easy transfer of files.
 
  
-Edit the template, and increase the Container Disk to 50GB. The default is often a bit small, and the cost is negligable.
+Edit the template, and increase the Container Disk to 50GB. The default is often a bit small, and the cost is negligible.
 
 Then hit the Deploy On-Demand button.
 
@@ -78,21 +78,21 @@ https://docs.runpod.io/pods/configuration/connect-to-ide
 
 The runpod docs end with opening the empty `/workspace` directory.
 
-You know you are successful if you the bottom left looks similar to this:
+You know you are successful if the bottom left looks similar to this:
 
 <img src="images/vscode_remote_indicator.png" />
 
 Now you can browse and create files in VSCode, and open a terminal from the VS Code menu. You can also open terminals via the ssh command that runpod supplies. We can use this to customize our setup.
 
-First install some additional tools that runpod's default image does not supply: `apt update && apt install -y less tmux ncdu curl jq psmisc`. Then follow the instructions in (Setup)[setup.md].
+First install some additional tools that runpod's default image does not supply: `apt update && apt install -y less tmux ncdu curl jq psmisc`. Then follow the instructions in [Setup](setup.md).
 
 After doing so, you may need to run VS Code's command "Python: Select Interpreter" to select the newly created environment (`./.venv/bin/python`). Or the command "Developer: Reload Window".
 
 # Stretch Goals
 
-VSCode is very powerful, and has a lot of features and extensions to install. Tryout either the Claude Code extension for VS Code, or Cursor. These are great ways to get integrate your editor with coding agents.
+VSCode is very powerful, and has a lot of features and extensions to install. Try out either the Claude Code extension for VS Code, or Cursor. These are great ways to integrate your editor with coding agents.
 
-VSCode has some tutorials on useful shortcuts and other amterial (https://code.visualstudio.com/docs/introvideos/basics).
+VSCode has some tutorials on useful shortcuts and other material (https://code.visualstudio.com/docs/introvideos/basics).
 
 You may also wish to learn some basic Linux terminal commands, as there are still times when they come in handy.
 

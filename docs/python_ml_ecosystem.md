@@ -4,7 +4,7 @@ Given an empty project, agents often rely on the built in python tooling. But py
 
 You don't need to be familiar with many of these. But you should know they exist, so you are prepared to use them if they come up.
 
-Often it's useful to have a common *starting project* with useful tooling pre-installed, so you don't need think about it. You can find a large and very opinionated one at https://github.com/safety-research/safety-tooling/.
+Often it's useful to have a common *starting project* with useful tooling pre-installed, so you don't need to think about it. You can find a large and very opinionated one at https://github.com/safety-research/safety-tooling/.
 
 I start with python generic tools, and move on to more ML and AI specific ones nearer the end.
 
@@ -21,9 +21,9 @@ This repo is already set up with `uv` and you used it when following the [setup]
 
 ## Secrets management: [dotenv](https://pypi.org/project/python-dotenv/)
 
-Often, you'll need to grant your software permission to do something on your behalf. The most common way of doing this is by API keys. These are secret strings that operate a bit like passwords - any software that posses the key can act on your behalf in some way. They are sometimes configurable to limit the extent of permissions granted. Examples include HF_TOKEN for saving/loading data with huggingface, and OPENAI_API_KEY for connecting to OpenAI's models.
+Often, you'll need to grant your software permission to do something on your behalf. The most common way of doing this is by API keys. These are secret strings that operate a bit like passwords - any software that possesses the key can act on your behalf in some way. They are sometimes configurable to limit the extent of permissions granted. Examples include HF_TOKEN for saving/loading data with huggingface, and OPENAI_API_KEY for connecting to OpenAI's models.
 
-Obviously, putting these strings inside your code would be a bad idea - when you publish on github, you'll be sharing your seecret to the world!
+Obviously, putting these strings inside your code would be a bad idea - when you publish on github, you'll be sharing your secret to the world!
 
 Instead, secrets should always be passed into your program from elsewhere. Commonly, this uses a technique called environment variables. These are a standardized way of passing additional data into a program when it starts, and you can usually identify them because they are ALL_CAPS_LIKE_THIS.
 
@@ -94,7 +94,7 @@ def train(cfg: Config):
     n = cfg.sample_args.num_steps
 ```
 
-In the first case, `cfg` is a `dict`. Dicts are a very convient way of storing data. But they are too flexible - an agent sees them, and it cannot be certain what the dict is going to contain. What you need is a way to declare exactly what cfg can and cannot contain. Then any code using it needs to have far fewer checks, and additionally, anyone reading the code (human or agent) will be able to easily figure out what data is available without having to read a lot of code.
+In the first case, `cfg` is a `dict`. Dicts are a very convenient way of storing data. But they are too flexible - an agent sees them, and it cannot be certain what the dict is going to contain. What you need is a way to declare exactly what cfg can and cannot contain. Then any code using it needs to have far fewer checks, and additionally, anyone reading the code (human or agent) will be able to easily figure out what data is available without having to read a lot of code.
 
 > [!NOTE]
 > Classes are used for a lot more than data in python. But your agent will have better intuitions about other use cases.
@@ -117,14 +117,14 @@ class SampleArgs:
 sample_args_dict = {'num_steps': 100}
 sample_args = SampleArgs(**sample_args_dict)
 
-# dataclasses come with may handy features
+# dataclasses come with many handy features
 print(sample_args)
 # Prints "SampleArgs(num_steps=100, batch_size=8, lr=0.01)"
 ```
 
 The dataclass will check that there are no extra fields and fill in any missing default values.
 
-You can add `: int` after a field to hint that it contains an int, but dataclasse will not actually check this. This makes dataclass somewhat awkward for nested classes.
+You can add `: int` after a field to hint that it contains an int, but dataclasses will not actually check this. This makes dataclass somewhat awkward for nested classes.
 
 Instead, I prefer **pydantic**, which operates very similarly:
 
@@ -211,7 +211,7 @@ with open("cfg.yaml", "r") as f:
 giving an object like
 ```python
 {
-    "name": "test"
+    "name": "test",
     "sampler_args": {
         "num_steps": 20
     },
@@ -234,7 +234,7 @@ giving an object like
 
 yaml has some advanced features, but they are almost never used in practice.
 
-### Exericse
+### Exercise
 
 Do the exercise from the pydantic section.
 
@@ -258,30 +258,30 @@ Some tips:
 
 1) you can import `from tqdm.auto import tqdm`. This behaves identically, but it'll show a nicer display in notebooks and other tools that support it.
 
-2) You can set enviroment variable `TQDM_DISABLE=1` to disable all tqdm output. This can be useful in situations where the tqdm output starts spamming.
+2) You can set environment variable `TQDM_DISABLE=1` to disable all tqdm output. This can be useful in situations where the tqdm output starts spamming.
 
 ### Exercise
 
-Add tqdm to `src/train.py`. You may want to use the `count` keyword argument of tqdm.
+Add tqdm to `src/train.py`. You may want to use the `total` keyword argument of tqdm.
 
 
 ## [ruff](https://docs.astral.sh/ruff/)
 
 ruff is a linter/formatter for python code. It will automatically neaten up your code for you, e.g. standardizing whitespace, ordering imports, etc. [black](https://black.readthedocs.io/en/stable/) is a popular alternative.
 
-While this sounds cosmetic, this is actually pretty important once you start working on a project with collaboration with others. By having consistent formatting, you are less likely to run into merge conflicts and the uniform style will make it easier to read each others code.
+While this sounds cosmetic, this is actually pretty important once you start working on a project in collaboration with others. By having consistent formatting, you are less likely to run into merge conflicts and the uniform style will make it easier to read each other's code.
 
-Typically, you'd ask your agent to set up ruff lint and formater, with a pre-commit hook and github action (so that it runs every time you commit, and github will also check it).
+Typically, you'd ask your agent to set up ruff lint and formatter, with a pre-commit hook and github action (so that it runs every time you commit, and github will also check it).
 
 ## Huggingface
 
-Hugging face supplies an excellent set of packages for ML work. However, they are often designed around "standard" ML operations, so you may not get as much milage out of them as you hope.
+Hugging face supplies an excellent set of packages for ML work. However, they are often designed around "standard" ML operations, so you may not get as much mileage out of them as you hope.
 
-Huggingface is also a repository for storing datasets, models and other artifacts, you can read mroe on that in [Publishing Your Project](publishing_your_project.md). 
+Huggingface is also a repository for storing datasets, models and other artifacts, you can read more on that in [Publishing Your Project](publishing_your_project.md). 
 
 The key packages to know
 
-* [transformers](https://huggingface.co/docs/datasets/index) - implementations of every open source model architectures. Not the fastest or most flexible, but an excellent common ground
+* [transformers](https://huggingface.co/docs/transformers/index) - implementations of every open source model architectures. Not the fastest or most flexible, but an excellent common ground
 * [datasets](https://huggingface.co/docs/datasets/index) - efficiently load and manipulate large collections of data
 * [PEFT](https://huggingface.co/docs/peft/index) - Parameter Efficient Fine Tuning. This integrates LoRA into the transformers library. This is an effective way to fine tune models.
 * [accelerate](https://huggingface.co/docs/accelerate/usage_guides/explore) - handles some of the faff around supporting different / multiple devices.
@@ -289,13 +289,13 @@ The key packages to know
 
 ### Exercise
 
-Change `train.py` to load a pre-trained model instead of random weights. Then training is essentually fine tuning and much more effective.
+Change `train.py` to load a pre-trained model instead of random weights. Then training is essentially fine tuning and much more effective.
 
 ## [TransformerLens](https://transformerlensorg.github.io/TransformerLens/)
 
 Like huggingface transformers, this is a library supplying standard open source models. But the model internals are deliberately exposed in a way that is convenient for inspection and intervention.
 
-This is one of the primary tools used by Mechanistic Iterpretability researchers, and will be covered more on a different day of Illiad.
+This is one of the primary tools used by Mechanistic Interpretability researchers, and will be covered more on a different day of the Iliad Intensive.
 
 Other libraries that are strong for Mechanistic Interpretability include
 * [NNsight](https://nnsight.net/) - describe your intervention with python code, then submit it to a cluster
@@ -305,13 +305,13 @@ Other libraries that are strong for Mechanistic Interpretability include
 
 ## [Inspect](https://inspect.aisi.org.uk/)
 
-[Inspect](https://inspect.aisi.org.uk/) lets you run evaluations against models. Evaluations are banks of questions designed to check model behaviour. The results are recorded in traces that can be easiliy viewed and shared.
+[Inspect](https://inspect.aisi.org.uk/) lets you run evaluations against models. Evaluations are banks of questions designed to check model behaviour. The results are recorded in traces that can be easily viewed and shared.
 
 As inspect can be run against local models as well as inference APIs, it can be used to evaluate the results of experiments too.
 
 ## [vLLM](https://docs.vllm.ai/en/stable/)
 
-[vLLM](https://docs.vllm.ai/en/stable/) is a inference engine for LLMs. You'll find it much easier and faster to use than, say, writing python code using huggingface transformers. It supports a variety of model architectures, and supports custom weights and LoRAs. But it doesn't let you intervene or inspect internals, limiting its use for mech interp.
+[vLLM](https://docs.vllm.ai/en/stable/) is an inference engine for LLMs. You'll find it much easier and faster to use than, say, writing python code using huggingface transformers. It supports a variety of model architectures, and supports custom weights and LoRAs. But it doesn't let you intervene or inspect internals, limiting its use for mech interp.
 
 You can use `vllm serve` to expose a standard API for your model. That lets you plug in any other model, such as inspect.
 
@@ -319,7 +319,7 @@ You can use `vllm serve` to expose a standard API for your model. That lets you 
 
 ## [LiteLLM](https://docs.litellm.ai/)
 
-[LiteLLM](https://docs.litellm.ai/) give a consistent routing layer so you can call different model suppliers (e.g. openai, anthropic) without having to write custom code for each one. You can also use [inspect](https://inspect.aisi.org.uk/), which has [similar feature](https://inspect.aisi.org.uk/models.html#model-api) inside.
+[LiteLLM](https://docs.litellm.ai/) gives a consistent routing layer so you can call different model suppliers (e.g. openai, anthropic) without having to write custom code for each one. You can also use [inspect](https://inspect.aisi.org.uk/), which has [similar feature](https://inspect.aisi.org.uk/models.html#model-api) inside.
 
 [openrouter](https://openrouter.ai/) offers a similar service, but as an API rather than a python package. This saves you from having to make a separate account with each provider, but they charge for this service.
 

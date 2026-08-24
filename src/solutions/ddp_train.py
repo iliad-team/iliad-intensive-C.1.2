@@ -61,9 +61,9 @@ def unwrap_model(model: nn.Module) -> nn.Module:
 
 def make_lm_collate_fn(tokenizer: AutoTokenizer, context_length: int, *, random_crop: bool):
     pad_id = tokenizer.pad_token_id or tokenizer.eos_token_id
-    need = context_length + 1
+    need = context_length
 
-    def collate_fn(examples: list[dict]) -> tuple[torch.Tensor, torch.Tensor]:
+    def collate_fn(examples: list[dict]) -> torch.Tensor:
         chunks: list[torch.Tensor] = []
         for ex in examples:
             ids = tokenizer(
@@ -78,8 +78,8 @@ def make_lm_collate_fn(tokenizer: AutoTokenizer, context_length: int, *, random_
                 ids = ids[start : start + need]
             chunks.append(torch.tensor(ids, dtype=torch.long))
 
-        batch = torch.stack(chunks, dim=0)
-        return batch[:, :-1], batch[:, 1:]
+        # One tensor: the model shifts it internally to form the targets.
+        return torch.stack(chunks, dim=0)
 
     return collate_fn
 
@@ -107,12 +107,11 @@ def estimate_loss(
     it = iter(loader)
     for _ in range(eval_iters):
         try:
-            x, y = next(it)
+            x = next(it)
         except StopIteration:
             break
         x = x.to(device)
-        y = y.to(device)
-        out = model(input_ids=x, labels=y)
+        out = model(input_ids=x, labels=x)
         losses.append(float(out.loss.item()))
     model.train()
     return sum(losses) / len(losses) if losses else float("nan")
@@ -141,17 +140,16 @@ def run_training_loop(
 
     for step in range(1, cfg.max_steps + 1):
         try:
-            x, y = next(train_iter)
+            x = next(train_iter)
         except StopIteration:
             train_epoch += 1
             if train_sampler is not None:
                 train_sampler.set_epoch(train_epoch)
             train_iter = iter(train_loader)
-            x, y = next(train_iter)
+            x = next(train_iter)
         x = x.to(device, non_blocking=True)
-        y = y.to(device, non_blocking=True)
 
-        out = model(input_ids=x, labels=y)
+        out = model(input_ids=x, labels=x)
         loss = out.loss
 
         optimizer.zero_grad(set_to_none=True)
