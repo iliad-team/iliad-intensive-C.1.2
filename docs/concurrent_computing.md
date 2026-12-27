@@ -19,7 +19,7 @@ To figure out if parallelism is for you, you first need to identify the bottlene
 
 ### High GPU Usage
 
-Any usage above 30% can be considered a bottleneck - it's impossible to see 100% compute usage of GPUs as overheads like data transfer get in the way.
+Any usage above 30% can be considered a bottleneck - you often won't see 100% compute usage of GPUs as overheads like data transfer get in the way.
 
 If you are bottlenecked by GPU performance, see [Distributed Computing](distributed_computing.md). 
 
@@ -27,11 +27,11 @@ If you are bottlenecked by GPU performance, see [Distributed Computing](distribu
 
 Your CPU contains many cores which are capable of independent computation, but unless you are explicit about using them, a python program will only use one.
 
-You can improve this using multithreading, described below. This is the easiest way for your python program to access all cores of your CPU.
+You can improve this using multiprocessing, for example with [ProcessPoolExecutor](https://docs.python.org/3/library/concurrent.futures.html#processpoolexecutor), which is used much like the ThreadPoolExecutor described below. This is the easiest way for your python program to access all cores of your CPU. Multithreading rarely helps here, as normally only one thread at a time can run python code.
 
 But before doing so, ask yourself what operations you are doing that actually *need* a lot of CPU based compute.
 * Can you run the same thing on a GPU? It will be orders of magnitude faster.
-* Is the operation itself written in normal python (e.g. using `for` loops). Python is incredibly slow. You'll benefit from using a library (such as numpy)
+* Is the operation itself written in normal python (e.g. using `for` loops)? Python is incredibly slow. You'll benefit from using a library (such as numpy)
 
 The most common source of CPU bottlenecks in ML code is processing datasets and tokenizing. The libraries for these usually come with multithreading or multiprocessing options for you.
 
@@ -54,7 +54,7 @@ I recommend you pick one of the two approaches, and use it consistently. Conside
 * [ThreadPoolExecutor](https://docs.python.org/3/library/concurrent.futures.html#threadpoolexecutor) - maintains a pool of N worker threads, you submit work to the pool, then wait for it to all be done. Dead simple, foolproof, but has some limitations for more complex concurrency operations
 * [asyncio](https://docs.python.org/3/library/asyncio.html) - rapidly switches between different tasks depending on what work needs doing (inside a single thread). Much more flexible, but it scatters `async` and `await` keywords over your *entire* codebase, and it's only good for IO and waiting, it won't give any benefit to CPU intensive code.
 
-You probably don't need multiprocessing at all, except for [multi-gpu support](distributed_computing.md). 
+You probably don't need multiprocessing at all, except for CPU intensive python code and [multi-gpu support](distributed_computing.md). 
 
 ## Exercise
 

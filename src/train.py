@@ -2,7 +2,7 @@
 """
 A simple training script for a small GPT-style model.
 
-You don't need understand everything in the file in order to make changes to it, just focus on run_training_loop()
+You don't need to understand everything in the file in order to make changes to it, just focus on run_training_loop()
 
 Run with `python src/train.py`
 
@@ -121,7 +121,7 @@ def run_training_loop(
         torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.max_grad_norm)
         optimizer.step()
 
-        # Print training lost
+        # Print training loss
         if step % cfg.log_interval == 0:
             print(f"step {step:4d} | train_loss {loss.item():.4f}")
 

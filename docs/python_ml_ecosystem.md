@@ -124,7 +124,7 @@ print(sample_args)
 
 The dataclass will check that there are no extra fields and fill in any missing default values.
 
-You can add `: int` after a field to hint that it contains an int, but dataclasses will not actually check this. This makes dataclass somewhat awkward for nested classes.
+Every field needs a type hint, such as `: int`, but dataclasses will not actually check this. This makes dataclass somewhat awkward for nested classes.
 
 Instead, I prefer **pydantic**, which operates very similarly:
 
@@ -157,7 +157,7 @@ Config(sample_args={})
 
 Pydantic will check each field against the given type, including having other pydantic models. It has lots of settings customizing the validation and class.
 
-Pydantic is especially excellent when loading json or yaml files, as it will check *up front* that everything is correct. That stops you having confusing errors halfway through a run, when you discover a field is missing.
+Pydantic is especially excellent when loading json or yaml files, as it will check *up front* that everything is correct. That stops you having confusing errors halfway through a run, when you discover a field is missing. By default it silently ignores unknown fields, though, such as a misspelled `batch_size`. To get an error for those too, set `model_config = ConfigDict(extra="forbid")` in each class.
 
 ```python
 from pathlib import Path
@@ -281,7 +281,7 @@ Huggingface is also a repository for storing datasets, models and other artifact
 
 The key packages to know
 
-* [transformers](https://huggingface.co/docs/transformers/index) - implementations of every open source model architectures. Not the fastest or most flexible, but an excellent common ground
+* [transformers](https://huggingface.co/docs/transformers/index) - implementations of every open source model architecture. Not the fastest or most flexible, but an excellent common ground
 * [datasets](https://huggingface.co/docs/datasets/index) - efficiently load and manipulate large collections of data
 * [PEFT](https://huggingface.co/docs/peft/index) - Parameter Efficient Fine Tuning. This integrates LoRA into the transformers library. This is an effective way to fine tune models.
 * [accelerate](https://huggingface.co/docs/accelerate/usage_guides/explore) - handles some of the faff around supporting different / multiple devices.
@@ -298,7 +298,7 @@ Like huggingface transformers, this is a library supplying standard open source 
 This is one of the primary tools used by Mechanistic Interpretability researchers, and will be covered more on a different day of the Iliad Intensive.
 
 Other libraries that are strong for Mechanistic Interpretability include
-* [NNsight](https://nnsight.net/) - describe your intervention with python code, then submit it to a cluster
+* [NNsight](https://nnsight.net/) - describe your intervention with python code, then run it locally or submit it to a cluster
 * [SAELens](https://github.com/decoderesearch/SAELens) - transformerlens, but for sparse auto-encoders.
 * [pyvene](https://github.com/stanfordnlp/pyvene) - apply interventions to any pytorch module
 * [mishax](https://github.com/google-deepmind/mishax) - make targeted edits to any other python package (advanced)
@@ -313,13 +313,13 @@ As inspect can be run against local models as well as inference APIs, it can be 
 
 [vLLM](https://docs.vllm.ai/en/stable/) is an inference engine for LLMs. You'll find it much easier and faster to use than, say, writing python code using huggingface transformers. It supports a variety of model architectures, and supports custom weights and LoRAs. But it doesn't let you intervene or inspect internals, limiting its use for mech interp.
 
-You can use `vllm serve` to expose a standard API for your model. That lets you plug in any other model, such as inspect.
+You can use `vllm serve` to expose a standard API for your model. That lets you plug in any other tool, such as inspect.
 
 [ollama](https://ollama.com/) is an alternative to vllm. 
 
 ## [LiteLLM](https://docs.litellm.ai/)
 
-[LiteLLM](https://docs.litellm.ai/) gives a consistent routing layer so you can call different model suppliers (e.g. openai, anthropic) without having to write custom code for each one. You can also use [inspect](https://inspect.aisi.org.uk/), which has [similar feature](https://inspect.aisi.org.uk/models.html#model-api) inside.
+[LiteLLM](https://docs.litellm.ai/) gives a consistent routing layer so you can call different model suppliers (e.g. openai, anthropic) without having to write custom code for each one. You can also use [inspect](https://inspect.aisi.org.uk/), which has a [similar feature](https://inspect.aisi.org.uk/models.html#model-api) inside.
 
 [openrouter](https://openrouter.ai/) offers a similar service, but as an API rather than a python package. This saves you from having to make a separate account with each provider, but they charge for this service.
 

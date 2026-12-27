@@ -4,7 +4,7 @@ Motivation:
 
 It's straightforward to run things on your laptop or Google Colab, but sooner or later, you'll need hardware with particular GPUs, that you can leave running for extended periods. This module shows you how to rent an instance from a cloud service, and easily work with it via VSCode (or Cursor).
 
-Using ssh and VS Code Remote as described is suitable for quite a few use cases. But another common way of accessing compute is using an "HPC cluster", which expect you to organize your work into jobs, and you rarely get long term access to a fixed amount of hardware, which is not covered here.
+Using ssh and VS Code Remote as described is suitable for quite a few use cases. But another common way of accessing compute is using an "HPC cluster", which expects you to organize your work into jobs, and you rarely get long term access to a fixed amount of hardware, which is not covered here.
 
 # Exercise
 
@@ -23,9 +23,9 @@ In-person, the TAs should have a shared account you can use instead.
 Before creating a pod, you need to follow these instructions so you will be
 able to connect to it. 
 
-Do section "Generate an SSH Key and Add it to your Account" from https://docs.runpod.io/pods/configuration/use-ssh.
+Do section "SSH public keys" from https://docs.runpod.io/get-started/credentials#ssh-public-keys.
 
-⚠️ If you are using a shared account, be careful not to delete other entries in User Settings Public SSH Keys.
+⚠️ If you are using a shared account, be careful not to delete other entries in the SSH Public Keys tab of the Credentials page.
 
 ## Getting a Runpod Instance
 

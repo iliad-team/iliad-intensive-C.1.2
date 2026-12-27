@@ -33,7 +33,7 @@ Add a README.md. This file is the first document shown to new users, so it shoul
 Merely publishing code is called "source available". Typically you'd also include a LICENSE file to give permission for others to use, reproduce and modify the code. Popular options are:
 
 * [MIT License](https://opensource.org/license/mit) - Maximally permissive, as long as users include the license and attribution. [Unlicense](https://unlicense.org/) goes even further
-* [GPL License](https://opensource.org/licenses-old/gpl-license-html) - Widely used for software projects, this license requires modifications are also GPL Licensed. Not recommended for research code.
+* [GPL License](https://opensource.org/license/gpl-3.0) - Widely used for software projects, this license requires modifications are also GPL Licensed. Not recommended for research code.
 * [No License](https://choosealicense.com/no-permission/) - this is the default if you don't supply anything. But it's worth spelling out in your README, as most users are not familiar with the relevant law.
 
 ### Secrets
@@ -82,7 +82,7 @@ But sometimes you want more presentation than that. Building complex web applica
 
 Seeing as you already have github set up, this is your simplest option. It is designed for static sites i.e. the site is just a collection of files that the browser loads and displays. This is suitable for blogs, articles. You can even host locally interactive content such as charts with widgets or scrollable content. But it becomes awkward for more complex sites that want to save stuff as well as load.
 
-Using github pages is pretty straightforward - you create a separate repo, and github will host the files in main branch verbatim for you. Their docs talk a lot about tooling, like Jekyll, to create the website, but I recommend getting an agent to make what you like directly, they are very strong in this domain.
+Using github pages is pretty straightforward - you create a separate repo, and github will host the files in main branch verbatim for you, if you add an empty file called `.nojekyll`. Their docs talk a lot about tooling, like Jekyll, to create the website, but I recommend getting an agent to make what you like directly, they are very strong in this domain.
 
 ## [netlify](https://www.netlify.com/)
 
