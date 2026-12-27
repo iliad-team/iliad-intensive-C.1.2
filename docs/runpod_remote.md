@@ -23,9 +23,9 @@ In-person, the TAs should have a shared account you can use instead.
 Before creating a pod, you need to follow these instructions so you will be
 able to connect to it. 
 
-Do section "Generate an SSH Key and Add it to your Account" from https://docs.runpod.io/pods/configuration/use-ssh.
+Do section "SSH public keys" from https://docs.runpod.io/get-started/credentials#ssh-public-keys.
 
-⚠️ If you are using a shared account, be careful not to delete other entries in User Settings Public SSH Keys.
+⚠️ If you are using a shared account, be careful not to delete other entries in the SSH Public Keys tab of the Credentials page.
 
 ## Getting a Runpod Instance
 
