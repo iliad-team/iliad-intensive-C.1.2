@@ -298,7 +298,7 @@ Like huggingface transformers, this is a library supplying standard open source 
 This is one of the primary tools used by Mechanistic Interpretability researchers, and will be covered more on a different day of the Iliad Intensive.
 
 Other libraries that are strong for Mechanistic Interpretability include
-* [NNsight](https://nnsight.net/) - describe your intervention with python code, then submit it to a cluster
+* [NNsight](https://nnsight.net/) - describe your intervention with python code, then run it locally or submit it to a cluster
 * [SAELens](https://github.com/decoderesearch/SAELens) - transformerlens, but for sparse auto-encoders.
 * [pyvene](https://github.com/stanfordnlp/pyvene) - apply interventions to any pytorch module
 * [mishax](https://github.com/google-deepmind/mishax) - make targeted edits to any other python package (advanced)
