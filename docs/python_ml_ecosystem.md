@@ -157,7 +157,7 @@ Config(sample_args={})
 
 Pydantic will check each field against the given type, including having other pydantic models. It has lots of settings customizing the validation and class.
 
-Pydantic is especially excellent when loading json or yaml files, as it will check *up front* that everything is correct. That stops you having confusing errors halfway through a run, when you discover a field is missing.
+Pydantic is especially excellent when loading json or yaml files, as it will check *up front* that everything is correct. That stops you having confusing errors halfway through a run, when you discover a field is missing. By default it silently ignores unknown fields, though, such as a misspelled `batch_size`. To get an error for those too, set `model_config = ConfigDict(extra="forbid")` in each class.
 
 ```python
 from pathlib import Path
