@@ -19,7 +19,7 @@ To figure out if parallelism is for you, you first need to identify the bottlene
 
 ### High GPU Usage
 
-Any usage above 30% can be considered a bottleneck - it's impossible to see 100% compute usage of GPUs as overheads like data transfer get in the way.
+Any usage above 30% can be considered a bottleneck - you often won't see 100% compute usage of GPUs as overheads like data transfer get in the way.
 
 If you are bottlenecked by GPU performance, see [Distributed Computing](distributed_computing.md). 
 
