@@ -52,7 +52,7 @@ Batch size can sometimes alter the actual behaviour of your experiment, if you a
 
 The execution of **`torch.distributed`** takes some getting used to. It runs n different processes of your python program, each operating in lock step. Hence when you write a print statement, you'll see `n` lines printed. If you want something to happen once, you must check the **rank** of your current process, which will be an integer between 0 and n-1. 
 
-Typically torch.distributed runs one process for each GPU available, and uses special functions to transfer or shard data across different processes. [ARENA has a good tutorial on these functions](https://learn.arena.education/chapter0_fundamentals/03_optimization/3-distributed-training/), but they're not always needed as torch also comes with modules that handle most of it for you.
+Typically torch.distributed runs one process for each GPU available, and uses special functions to transfer or shard data across different processes. [PyTorch has a good tutorial on these functions](https://docs.pytorch.org/tutorials/intermediate/dist_tuto.html), but they're not always needed as torch also comes with modules that handle most of it for you.
 
 **Distributed Data Parallel** (DDP) is one of the most basic distributed setups. In this case, each GPU holds an identical copy of the model, but each receives a different batch of data. When it comes to training, the gradients from each GPU need to be averaged, then distributed back to each GPU, an operation called all-reduce. DDP is effective for using larger batches or speeding computation, but it won't help much lowering the memory usage of a large model.
 
@@ -107,11 +107,11 @@ real    1m34.388s
 # Stretch Goals
 
 * Try to get a multi-machine setup working with torchrun.
-* Try [ARENA](https://learn.arena.education/chapter0_fundamentals/03_optimization/3-distributed-training/) tutorial.
+* Try [PyTorch's tutorial](https://docs.pytorch.org/tutorials/intermediate/dist_tuto.html) on writing distributed applications.
 
 
 # Further Reading
 
 * https://bssw.io/blog_posts/a-gentle-introduction-to-gpu-programming
 * https://docs.modular.com/mojo/manual/gpu/architecture/
-* https://learn.arena.education/chapter0_fundamentals/03_optimization/3-distributed-training/
+* https://docs.pytorch.org/tutorials/intermediate/dist_tuto.html
