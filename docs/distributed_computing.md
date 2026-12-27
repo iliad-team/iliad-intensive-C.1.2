@@ -13,7 +13,7 @@ You should probably work through the [Runpod exercise](runpod_remote.md) before 
 
 GPUs, or more generally hardware accelerators, are pieces of hardware that connect to your computer. Unlike your CPU (the main computer processor), they are optimized for doing very large, repetitive operations, such as matrix multiplication. They are essentially fully independent computers - they each have their own processors, and their own memory (also called VRAM or sometimes HBM), clocks, schedulers and other bits.
 
-pytorch manages many of the details. A given `pytorch.Tensor` object stores the data either on your CPU (main computer processor), or another device. When you do operations with that tensor, pytorch will send the operation to the device the data is stored on, and if necessary wait for the result to complete. pytorch tries hard to make operations behave and feel similar regardless of what device is doing what.
+pytorch manages many of the details. A given `torch.Tensor` object stores the data either on your CPU (main computer processor), or another device. When you do operations with that tensor, pytorch will send the operation to the device the data is stored on, and if necessary wait for the result to complete. pytorch tries hard to make operations behave and feel similar regardless of what device is doing what.
 
 Despite this abstraction, making efficient use of hardware accelerators is an enormous topic. But there's two ways that this complexity tends to intrude on even simple projects as your experiments get larger:
 
