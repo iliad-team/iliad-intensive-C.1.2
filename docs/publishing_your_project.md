@@ -82,7 +82,7 @@ But sometimes you want more presentation than that. Building complex web applica
 
 Seeing as you already have github set up, this is your simplest option. It is designed for static sites i.e. the site is just a collection of files that the browser loads and displays. This is suitable for blogs, articles. You can even host locally interactive content such as charts with widgets or scrollable content. But it becomes awkward for more complex sites that want to save stuff as well as load.
 
-Using github pages is pretty straightforward - you create a separate repo, and github will host the files in main branch verbatim for you. Their docs talk a lot about tooling, like Jekyll, to create the website, but I recommend getting an agent to make what you like directly, they are very strong in this domain.
+Using github pages is pretty straightforward - you create a separate repo, and github will host the files in main branch verbatim for you, if you add an empty file called `.nojekyll`. Their docs talk a lot about tooling, like Jekyll, to create the website, but I recommend getting an agent to make what you like directly, they are very strong in this domain.
 
 ## [netlify](https://www.netlify.com/)
 
