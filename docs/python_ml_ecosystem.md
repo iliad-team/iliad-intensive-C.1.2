@@ -124,7 +124,7 @@ print(sample_args)
 
 The dataclass will check that there are no extra fields and fill in any missing default values.
 
-You can add `: int` after a field to hint that it contains an int, but dataclasses will not actually check this. This makes dataclass somewhat awkward for nested classes.
+Every field needs a type hint, such as `: int`, but dataclasses will not actually check this. This makes dataclass somewhat awkward for nested classes.
 
 Instead, I prefer **pydantic**, which operates very similarly:
 
