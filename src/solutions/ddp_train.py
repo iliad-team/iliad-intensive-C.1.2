@@ -4,7 +4,7 @@ Distributed Data Parallel training for the small GPT-style model.
 
 Follows PyTorch's DDP tutorial: process group setup, one DDP replica per process,
 DistributedSampler for the training set, save checkpoints on one rank, and
-torchrun/torch.distributed.run for launch.
+torch.multiprocessing.spawn for launch.
 
 See: https://docs.pytorch.org/tutorials/intermediate/ddp_tutorial.html
 """
