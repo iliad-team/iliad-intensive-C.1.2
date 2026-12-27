@@ -56,7 +56,7 @@ Typically torch.distributed runs one process for each GPU available, and uses sp
 
 **Distributed Data Parallel** (DDP) is one of the most basic distributed setups. In this case, each GPU holds an identical copy of the model, but each receives a different batch of data. When it comes to training, the gradients from each GPU need to be summed together, then distributed back to each GPU, an operation called all-reduce. DDP is effective for using larger batches or speeding computation, but it won't help much lowering the memory usage of a large model.
 
-torch supplies a module for DDP that wraps an existing pytorch model. It handles the gradient reduction, so you can mostly treat it like a normal torch model. But you are responsible for ensuring each GPU receives different input data. In the example solution, this is handled by randomly shuffling the data, but this isn't the only way.
+torch supplies a module for DDP that wraps an existing pytorch model. It handles the gradient reduction, so you can mostly treat it like a normal torch model. But you are responsible for ensuring each GPU receives different input data. In the example solution, this is handled by a `DistributedSampler`, which shuffles the data and gives each GPU its own part, but this isn't the only way.
 
 # Exercise
 
