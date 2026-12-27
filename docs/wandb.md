@@ -44,6 +44,9 @@ wandb: Synced 5 W&B file(s), 0 media file(s), 6 artifact file(s) and 0 other fil
 wandb: Find logs at: ./wandb/run-20260329_184856-vs4h1wac/logs
 ```
 
+> [!NOTE]
+> This run and its charts were recorded before a fix to the loss in the script. You should now see lower losses, with a final `eval/loss` of about 3.26.
+
 <img src="images/wandb_charts.png" />
 
 

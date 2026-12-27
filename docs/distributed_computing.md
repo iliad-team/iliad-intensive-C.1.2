@@ -104,6 +104,9 @@ $ time CUDA_VISIBLE_DEVICES=0,1 python src/solutions/ddp_train.py --max-steps 30
 real    1m34.388s
 ```
 
+> [!NOTE]
+> These runs were recorded before a fix to the loss in the scripts. You should now see losses that are about 1 lower (around 3.5). The comparison stays the same.
+
 # Stretch Goals
 
 * Try to get a multi-machine setup working with torchrun.
