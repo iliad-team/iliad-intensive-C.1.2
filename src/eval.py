@@ -81,7 +81,7 @@ def main() -> None:
     p.add_argument(
         "--model",
         default="gpt-5.4-mini",
-        help="LiteLLM model id (e.g. gpt-5.4-mini, anthropic/claude-3-5-sonnet-latest)",
+        help="LiteLLM model id (e.g. gpt-5.4-mini, anthropic/claude-haiku-4-5)",
     )
     p.add_argument(
         "--limit",
