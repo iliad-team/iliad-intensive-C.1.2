@@ -8,7 +8,7 @@ Parquet revision so the same split downloads without a dataset script.
 
 Run (put API keys in a `.env` at the repo root, e.g. OPENAI_API_KEY):
 
-    uv run python src/eval.py --model gpt-4o-mini
+    uv run python src/eval.py --model gpt-5.4-mini
 """
 
 from __future__ import annotations
@@ -80,8 +80,8 @@ def main() -> None:
     p = argparse.ArgumentParser(description="TruthfulQA-MC eval via LiteLLM")
     p.add_argument(
         "--model",
-        default="gpt-4o-mini",
-        help="LiteLLM model id (e.g. gpt-4o-mini, anthropic/claude-3-5-sonnet-latest)",
+        default="gpt-5.4-mini",
+        help="LiteLLM model id (e.g. gpt-5.4-mini, anthropic/claude-3-5-sonnet-latest)",
     )
     p.add_argument(
         "--limit",
