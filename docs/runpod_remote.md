@@ -4,7 +4,7 @@ Motivation:
 
 It's straightforward to run things on your laptop or Google Colab, but sooner or later, you'll need hardware with particular GPUs, that you can leave running for extended periods. This module shows you how to rent an instance from a cloud service, and easily work with it via VSCode (or Cursor).
 
-Using ssh and VS Code Remote as described is suitable for quite a few use cases. But another common way of accessing compute is using an "HPC cluster", which expect you to organize your work into jobs, and you rarely get long term access to a fixed amount of hardware, which is not covered here.
+Using ssh and VS Code Remote as described is suitable for quite a few use cases. But another common way of accessing compute is using an "HPC cluster", which expects you to organize your work into jobs, and you rarely get long term access to a fixed amount of hardware, which is not covered here.
 
 # Exercise
 

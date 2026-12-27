@@ -281,7 +281,7 @@ Huggingface is also a repository for storing datasets, models and other artifact
 
 The key packages to know
 
-* [transformers](https://huggingface.co/docs/transformers/index) - implementations of every open source model architectures. Not the fastest or most flexible, but an excellent common ground
+* [transformers](https://huggingface.co/docs/transformers/index) - implementations of every open source model architecture. Not the fastest or most flexible, but an excellent common ground
 * [datasets](https://huggingface.co/docs/datasets/index) - efficiently load and manipulate large collections of data
 * [PEFT](https://huggingface.co/docs/peft/index) - Parameter Efficient Fine Tuning. This integrates LoRA into the transformers library. This is an effective way to fine tune models.
 * [accelerate](https://huggingface.co/docs/accelerate/usage_guides/explore) - handles some of the faff around supporting different / multiple devices.
@@ -313,13 +313,13 @@ As inspect can be run against local models as well as inference APIs, it can be 
 
 [vLLM](https://docs.vllm.ai/en/stable/) is an inference engine for LLMs. You'll find it much easier and faster to use than, say, writing python code using huggingface transformers. It supports a variety of model architectures, and supports custom weights and LoRAs. But it doesn't let you intervene or inspect internals, limiting its use for mech interp.
 
-You can use `vllm serve` to expose a standard API for your model. That lets you plug in any other model, such as inspect.
+You can use `vllm serve` to expose a standard API for your model. That lets you plug in any other tool, such as inspect.
 
 [ollama](https://ollama.com/) is an alternative to vllm. 
 
 ## [LiteLLM](https://docs.litellm.ai/)
 
-[LiteLLM](https://docs.litellm.ai/) gives a consistent routing layer so you can call different model suppliers (e.g. openai, anthropic) without having to write custom code for each one. You can also use [inspect](https://inspect.aisi.org.uk/), which has [similar feature](https://inspect.aisi.org.uk/models.html#model-api) inside.
+[LiteLLM](https://docs.litellm.ai/) gives a consistent routing layer so you can call different model suppliers (e.g. openai, anthropic) without having to write custom code for each one. You can also use [inspect](https://inspect.aisi.org.uk/), which has a [similar feature](https://inspect.aisi.org.uk/models.html#model-api) inside.
 
 [openrouter](https://openrouter.ai/) offers a similar service, but as an API rather than a python package. This saves you from having to make a separate account with each provider, but they charge for this service.
 

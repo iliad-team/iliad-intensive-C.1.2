@@ -31,7 +31,7 @@ You can improve this using multithreading, described below. This is the easiest 
 
 But before doing so, ask yourself what operations you are doing that actually *need* a lot of CPU based compute.
 * Can you run the same thing on a GPU? It will be orders of magnitude faster.
-* Is the operation itself written in normal python (e.g. using `for` loops). Python is incredibly slow. You'll benefit from using a library (such as numpy)
+* Is the operation itself written in normal python (e.g. using `for` loops)? Python is incredibly slow. You'll benefit from using a library (such as numpy)
 
 The most common source of CPU bottlenecks in ML code is processing datasets and tokenizing. The libraries for these usually come with multithreading or multiprocessing options for you.
 

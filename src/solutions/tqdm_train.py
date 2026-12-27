@@ -2,7 +2,7 @@
 """
 A simple training script for a small GPT-style model with tqdm progress.
 
-You don't need understand everything in the file in order to make changes to it, just focus on run_training_loop()
+You don't need to understand everything in the file in order to make changes to it, just focus on run_training_loop()
 
 Run with `python solutions/tqdm_train.py`
 

@@ -204,7 +204,7 @@ def main(rank: int, world_size: int) -> None:
         lr=args.lr,
     )
 
-    # This example doesn't support it, but when using torchrun and mulitple machines, it's
+    # This example doesn't support it, but when using torchrun and multiple machines, it's
     # important to distinguish local_rank (which GPU on this machine) from rank (which unique process counting across all machines).
     local_rank = rank
 

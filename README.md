@@ -33,11 +33,11 @@ Experiments can often be long running, and leave around a lot of datafiles. Weig
 
 ## [Distributed Computing](docs/distributed_computing.md) ⭐⭐
 
-Experiments under realistic conditions often involve large models or amounts of data. This module discusses the concerns you are likely to face, gives a brief intro to managing memory, and introduces torch.distributed a way of spreading work between multiple GPUs.
+Experiments under realistic conditions often involve large models or amounts of data. This module discusses the concerns you are likely to face, gives a brief intro to managing memory, and introduces torch.distributed, a way of spreading work between multiple GPUs.
 
 ## [Concurrent Computing](docs/concurrent_computing.md) ⭐⭐
 
-Sometimes, your code is slow, but it's bottlenecked by something *other* than GPUs. This module introduces multithreading, which can resolve many of these issue. It discusses some of the performance issues you may see, and appropriate responses.
+Sometimes, your code is slow, but it's bottlenecked by something *other* than GPUs. This module introduces multithreading, which can resolve many of these issues. It discusses some of the performance issues you may see, and appropriate responses.
 
 ## [The Python and ML Ecosystem](docs/python_ml_ecosystem.md) ⭐⭐⭐
 
@@ -45,4 +45,4 @@ Given an empty project, agents often rely on the built in python tooling. But py
 
 ## [Publishing Your Project](docs/publishing_your_project.md) ⭐⭐
 
-Your paper is written up, but you'd like to make sure others can use what you've got. This module gives short checklist of tooling to make this smooth.
+Your paper is written up, but you'd like to make sure others can use what you've got. This module gives a short checklist of tooling to make this smooth.

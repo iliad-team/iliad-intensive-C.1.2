@@ -6,7 +6,6 @@ Experiments can often be long running, and leave around a lot of datafiles. Weig
 
 Set up your own account with [Weights And Biases](https://wandb.ai/site/models/) and follow their instructions to adapt `src/train.py` to record training loss. https://docs.wandb.ai/models/track/create-an-experiment
 
-[IMG]
 
 
 ```bash
